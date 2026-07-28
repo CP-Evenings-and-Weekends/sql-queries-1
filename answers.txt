@@ -1,1 +1,37 @@
+SELECT COUNT(*) FROM AppUser;
 
+SELECT COUNT(*) FROM AppUser WHERE first_name ILIKE 'r%';
+
+SELECT last_name, first_name FROM AppUser LIMIT 5;
+
+SELECT ROUND(AVG(mileage)) FROM Car;
+
+SELECT ROUND(AVG(mileage)) FROM Car WHERE number_of_owners >= 3;
+
+SELECT ROUND(AVG(mileage)) FROM Car WHERE number_of_owners >= 3 AND manufacture_year > 2008;
+
+SELECT model, make, LENGTH(model) AS name_length
+FROM CarModel
+WHERE LENGTH(model) = (
+    SELECT MAX(LENGTH(model))
+    FROM CarModel
+)
+ORDER BY model;
+SELECT COUNT(profile_id) FROM UserProfile WHERE city ILIKE 'chicago';
+SELECT * FROM UserProfile WHERE city ILIKE '%park%';
+
+
+STRETCH
+SELECT ROUND(AVG(mileage)) FROM Car WHERE number_of_owners >= 3 AND manufacture_year BETWEEN 2008 AND 2015;
+
+SELECT first_name, last_name, email, LENGTH(email) AS email_length 
+FROM AppUser 
+WHERE LENGTH(email) = (
+    SELECT MAX(LENGTH(email)) 
+    FROM AppUser)
+ORDER BY email;
+
+SELECT manufacture_year, COUNT(*) as car_count
+FROM Car
+GROUP BY manufacture_year
+ORDER BY manufacture_year;
