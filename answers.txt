@@ -1,1 +1,87 @@
+1. How many app users are there? 
 
+481
+
+SELECT COUNT(*) FROM AppUser;
+
+2. How many app users have a first name beginning with "R"? 
+
+26
+
+SELECT COUNT(*) FROM AppUser WHERE first_name LIKE 'R%';
+
+3. Who are the first 5 users sorted by last name?
+
+SELECT last_name, first_name FROM AppUser ORDER by last_name LIMIT 5;
+
+ last_name | first_name 
+-----------+------------
+ Abdallah  | Johnetta
+ Acey      | Geoffrey
+ Acuff     | Weldon
+ Adkin     | Barbra
+ Agramonte | Fausto
+(5 rows)
+
+4. What is the average mileage of a car?
+
+SELECT AVG(mileage) FROM Car;
+
+        avg         
+--------------------
+ 72029.615720524017
+
+ If rounding 2 places:
+
+ SELECT ROUND(AVG(mileage), 2) FROM Car;
+  round   
+----------
+ 72029.62
+(1 row)
+
+
+5. What is the average mileage of a car with 3 or more previous owners?
+
+SELECT AVG (mileage) FROM Car WHERE number_of_owners >= 3;
+        avg         
+--------------------
+ 70182.500000000000
+(1 row)
+
+
+6. What is the average mileage of a car with 3 or more previous owners manufactured after 2008?
+
+SELECT AVG(mileage) FROM Car WHERE number_of_owners >=3 AND manufacture_year > 2008;
+        avg         
+--------------------
+ 68845.413793103448
+(1 row)
+
+
+
+7. How long is the longest model name?
+
+SELECT MAX(LENGTH(model)) FROM CarModel;
+ max 
+-----
+  12
+(1 row)
+
+
+8. How many users live in Chicago?
+
+SELECT COUNT(*) FROM UserProfile WHERE city = 'Chicago';
+
+ count 
+-------
+     4
+(1 row)
+
+
+9. How many users live in cities with the word "Park" in their name?
+
+SELECT COUNT(*) FROM UserProfile WHERE city LIKE '%Park%';
+ count 
+-------
+     2
+(1 row)
