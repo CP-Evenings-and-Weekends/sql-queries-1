@@ -1,1 +1,114 @@
+1. 
+cars=# SELECT COUNT(account_id) FROM AppUser;
+ count 
+-------
+   481
+(1 row)
 
+2. 
+cars=# SELECT * FROM AppUser WHERE first_name LIKE 'R%';
+        211 | Rebecka    | Gesick      | rgesick@gesick.org            | 1410131407d9484733f9602080c187fe
+        215 | Rima       | Bevelacqua  | rima@cox.net                  | 74faeba0cef83bfabf34cf45bf0993f1
+        226 | Ressie     | Auffrey     | ressie_auffrey@yahoo.com      | 2bfaf08e90ea4c3094e224dd96251ace
+        244 | Rhea       | Aredondo    | rhea_aredondo@cox.net         | f1df0aac2ef0cd36c95b1a1b2c7e94d8
+        278 | Reena      | Maisto      | reena@hotmail.com             | 2d94254491c4a2c5420e5c6719dcec2f
+        281 | Raul       | Upthegrove  | rupthegrove@yahoo.com         | 1341d6929a114afc54a247e1cc2dbd02
+        291 | Renea      | Monterrubio | renea@hotmail.com             | bbd13c7f155883ab95795a44bb4903e8
+        298 | Raina      | Brachle     | raina_brachle@brachle.org     | 83ee4d4ac619bbb2bc13043396bb27da
+        308 | Roosevelt  | Hoffis      | roosevelt_hoffis@aol.com      | 4528a19fe91749eeaf53c865fa0a9711
+        335 | Roselle    | Estell      | roselle_estell@hotmail.com    | 8035306346af61b42b36be2f636eee43
+        356 | Regenia    | Kannady     | regeniakannady@cox.net        | 035635c75bacf3eca350bbfc48038ef8
+        359 | Rodolfo    | Butzen      | rodolfo@hotmail.com           | 99a5c11f775d48c39485875fea0d46bf
+        410 | Rikki      | Nayar       | rikki@nayar.com               | 5256ea8db9a4f0b305b28fddfd0b7668
+        448 | Ruthann    | Keener      | ruthann@hotmail.com           | 26766f97490e9d331cb7d413efeb6d23
+        452 | Ryan       | Harnos      | ryan@cox.net                  | bf3f7557ba4eda50a1b549fdf0064551
+        458 | Roslyn     | Chavous     | roslynchavous@chavous.org     | 39f3b53e77707f89b7990d682fd31130
+        460 | Rasheeda   | Sayaphon    | rasheeda@aol.com              | 058029485d4e8a5028ecff427c4c258f
+        462 | Refugia    | Jacobos     | refugiajacobos@jacobos.com    | a3fdf76df7bbcd27fbea05c0b2899f5c
+        479 | Raylene    | Kampa       | rkampa@kampa.org              | e81c7f3d799ffef2424bd31df6f66826
+(26 rows)
+
+3.
+cars=# SELECT * FROM AppUser ORDER BY last_name LIMIT 5;
+ account_id | first_name | last_name |           email            |             password             
+------------+------------+-----------+----------------------------+----------------------------------
+         72 | Johnetta   | Abdallah  | johnetta_abdallah@aol.com  | 943636b4e03bd2fc39f14a633da296bb
+        255 | Geoffrey   | Acey      | geoffrey@gmail.com         | ed53eca1d38c160a4c5ded609920a8b4
+        339 | Weldon     | Acuff     | wacuff@gmail.com           | 90dde8b4d0829255cb617caf230738c2
+        304 | Barbra     | Adkin     | badkin@hotmail.com         | cab4a747ed4714b3f4882ba8a1318999
+        203 | Fausto     | Agramonte | fausto_agramonte@yahoo.com | 62ce263a2cf52cc41bd508070321f5b1
+(5 rows)
+
+4. 
+cars=# SELECT AVG(mileage) FROM Car;
+        avg         
+--------------------
+ 72029.615720524017
+(1 row)
+
+5. 
+cars=# SELECT AVG(mileage) FROM CAR WHERE manufacture_year < 2008 AND number_of_owners >= 3;
+        avg         
+--------------------
+ 72837.600000000000
+(1 row)
+
+6.
+cars=# SELECT *  FROM CAR WHERE manufacture_year > 2008 AND number_of_owners >= 3;
+car_id | number_of_owners | registration_number | manufacture_year | number_of_doors | car_model_id | mileage 
+--------+------------------+---------------------+------------------+-----------------+--------------+---------
+      4 |                3 | XCST3312            |             2010 |               4 |           53 |  130252
+      8 |                3 | JISW6779            |             2013 |               3 |           31 |  119207
+     13 |                3 | ZGVR8542            |             2012 |               5 |           92 |   65701
+     37 |                3 | SVAG4741            |             2014 |               5 |           16 |   98565
+     53 |                3 | JEPU2671            |             2009 |               4 |           23 |  115909
+     58 |                3 | WYEW3260            |             2009 |               5 |           64 |   44694
+     62 |                3 | UULC7582            |             2009 |               3 |           41 |   29727
+     80 |                3 | GEKK8039            |             2013 |               4 |           17 |   25148
+    102 |                3 | LLVP3995            |             2012 |               5 |           54 |   85231
+    113 |                3 | ZIOR9705            |             2014 |               4 |           24 |  149686
+    125 |                3 | YFGR5710            |             2011 |               3 |           57 |    4781
+    127 |                3 | AVDY9475            |             2011 |               3 |           48 |   58194
+    142 |                3 | EDVH2944            |             2009 |               4 |           25 |  112616
+    146 |                3 | BKNE1222            |             2014 |               5 |           86 |  134112
+    148 |                3 | AHDX7320            |             2012 |               4 |           84 |   86329
+    150 |                3 | GOKT3869            |             2013 |               4 |           61 |   39340
+    155 |                3 | QQSR1002            |             2014 |               4 |           24 |  108217
+    164 |                3 | TABO1027            |             2012 |               5 |           30 |   29071
+    175 |                3 | ECMB9989            |             2013 |               4 |           71 |   34389
+    177 |                3 | KFNY9392            |             2009 |               5 |           99 |   83630
+    188 |                3 | PJSG5224            |             2011 |               5 |           72 |   19978
+    189 |                3 | SZNY6246            |             2009 |               3 |           51 |   13798
+    201 |                3 | HPLL5572            |             2013 |               4 |           91 |  124342
+    207 |                3 | XIEG7846            |             2011 |               3 |           92 |   23892
+    208 |                3 | ZBSS1709            |             2013 |               5 |           68 |   51321
+    213 |                3 | BOCR7611            |             2009 |               3 |           14 |   84566
+    214 |                3 | VEKQ3966            |             2010 |               4 |           52 |    6505
+    220 |                3 | FKXD8688            |             2011 |               4 |           85 |   76528
+    224 |                3 | LVJK1391            |             2011 |               3 |            3 |   40788
+(29 rows)
+
+7. 
+cars=# SELECT MAX(CHAR_LENGTH(model)) FROM CarModel;
+ max 
+-----
+  12
+(1 row)
+
+8. 
+cars=# SELECT * FROM UserProfile WHERE city ='Chicago';
+ profile_id | account_id |   street_name   | street_number | zip_code |  city   
+------------+------------+-----------------+---------------+----------+---------
+          7 |          3 | Onondaga street | 19            | 60632    | Chicago
+         78 |        385 | Harrison street | 29            | 60647    | Chicago
+        134 |        381 | Maricopa street | 23            | 60638    | Chicago
+        137 |        376 | New York avenue | 8             | 60604    | Chicago
+(4 rows)
+
+9. 
+cars=# SELECT * FROM UserProfile WHERE city LIKE '%Park%';
+ profile_id | account_id | street_name  | street_number | zip_code |      city       
+------------+------------+--------------+---------------+----------+-----------------
+         33 |        187 | Essex street | 21            | 7660     | Ridgefield Park
+         42 |        389 | Suffolk road | 46            | 66204    | Overland Park
+(2 rows)
