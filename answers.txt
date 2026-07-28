@@ -1,1 +1,24 @@
+1. How many app users are there?
+    SELECT COUNT(*) FROM AppUser;
+2. How many app users have a first name beginning with "R"?
+    SELECT first_name FROM AppUser WHERE first_name LIKE 'R%';
+3. Who are the first 5 users sorted by last name?
+    SELECT last_name FROM AppUser ORDER BY last_name  LIMIT 5;
+4. What is the average mileage of a car?
+   SELECT AVG(mileage) FROM Car;
+5. What is the average mileage of a car with 3 or more previous owners?
+    SELECT AVG(mileage) FROM Car WHERE number_of_owners > 2;
+6. What is the average mileage of a car with 3 or more previous owners manufactured after 2008?
+    SELECT AVG(mileage) FROM Car WHERE number_of_owners > 2 AND manufacture_year > 2008;
+7. How long is the longest model name?
+    SELECT MAX(LENGTH(model)) FROM CarModel;
+8. How many users live in Chicago?
+    SELECT city FROM UserProfile WHERE city = 'Chicago';
+9. How many users live in cities with the word "Park" in their name?
+    SELECT city FROM UserProfile WHERE city LIKE '%Park%';
 
+THINGS TO THINK ABOUT
+10. For question 7, what's the difference between LENGTH(model) and CHAR_LENGTH(model) on a text column?
+
+11. AVG returns a numeric that can have a lot of decimal places. How would you round it to 2 places?
+12. For "first name beginning with R" — what's the difference between LIKE 'R%' and LIKE 'r%'? How would you make the match case-insensitive?
