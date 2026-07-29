@@ -1,1 +1,66 @@
+1. How many app users are there?
+   There are 481 app users.
+   
+   SELECT COUNT(*) FROM appuser;
 
+------------------------------------------------------------------------
+
+2. How many app users have a first name beginning with "R"?
+   There are 26 users with a name beginning with an "R".
+
+   SELECT COUNT(*) FROM appuser WHERE first_name LIKE 'R%';
+
+------------------------------------------------------------------------
+
+3. Who are the first 5 users sorted by last name?
+   account_id | first_name | last_name |           email            |             password             
+  ------------+------------+-----------+----------------------------+----------------------------------
+           72 | Johnetta   | Abdallah  | johnetta_abdallah@aol.com  | 943636b4e03bd2fc39f14a633da296bb
+          255 | Geoffrey   | Acey      | geoffrey@gmail.com         | ed53eca1d38c160a4c5ded609920a8b4
+          339 | Weldon     | Acuff     | wacuff@gmail.com           | 90dde8b4d0829255cb617caf230738c2
+          304 | Barbra     | Adkin     | badkin@hotmail.com         | cab4a747ed4714b3f4882ba8a1318999
+          203 | Fausto     | Agramonte | fausto_agramonte@yahoo.com | 62ce263a2cf52cc41bd508070321f5b1
+
+   SELECT * FROM appuser ORDER BY last_name ASC LIMIT 5;
+
+------------------------------------------------------------------------
+
+4. What is the average mileage of a car?
+   Avg mileage: 72029.6 miles
+
+   SELECT AVG(mileage) FROM Car;
+
+------------------------------------------------------------------------
+
+5. What is the average mileage of a car with 3 or more previous owners?
+   Avg mileage: 70182.5 miles
+
+   SELECT AVG(mileage) FROM Car WHERE number_of_owners >= 3;
+
+------------------------------------------------------------------------
+
+6. What is the average mileage of a car with 3 or more previous owners manufactured after 2008?
+   Avg mileage: 68845.4 miles
+
+   SELECT AVG(mileage) FROM Car WHERE number_of_owners >= 3 AND manufacture_year > '2008';
+
+------------------------------------------------------------------------
+
+7. How long is the longest model name?
+   The longest model name is 12 characters long.
+
+   SELECT MAX(LENGTH(model)) FROM CarModel;
+
+------------------------------------------------------------------------
+
+8. How many users live in Chicago?
+   4 users live in Chicago.
+
+   SELECT COUNT(*) FROM UserProfile WHERE city = 'Chicago';
+
+------------------------------------------------------------------------
+
+9. How many users live in cities with the word "Park" in their name?
+   2 users live in cities with 'Park' in the name.
+
+   SELECT COUNT(*) FROM UserProfile WHERE city LIKE '%Park%';
